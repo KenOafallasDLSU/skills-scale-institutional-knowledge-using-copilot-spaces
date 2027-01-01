@@ -2,6 +2,38 @@
 
 This document defines typical roles and responsibilities used in OctoAcme project docs and exercises.
 
+## Role Coordination Hierarchy
+
+The diagram shows common coordination paths across a project. Arrows indicate primary collaboration and escalation, not formal reporting lines; adapt the roles and connections to the project, and combine responsibilities where appropriate.
+
+```mermaid
+flowchart TD
+    S["Sponsors and Stakeholders"] --> PM["Project Manager"]
+    S --> PdM["Product Manager"]
+
+    PM --> SM["Scrum Master / Delivery Facilitator"]
+    PM --> RM["Release Manager"]
+    PM --> CS["Customer Support / Operations Representative"]
+
+    PdM --> BA["Business Analyst"]
+    PdM --> UX["UX / Design Lead"]
+
+    SM --> DEV["Developers"]
+    BA --> DEV
+    BA --> QA["QA / Testing"]
+    UX --> DEV
+    UX --> QA
+
+    RM --> DEVOPS["DevOps / Platform Engineer"]
+    RM --> QA
+    DEV --> DEVOPS
+
+    SEC["Security / Compliance Lead"] -. "cross-cutting guidance" .-> PM
+    SEC -.-> PdM
+    SEC -.-> DEV
+    SEC -.-> DEVOPS
+```
+
 ---
 
 ## Developers
